@@ -1,0 +1,532 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — BugDesk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'status-open': '#475569',
+        'status-open-bg': '#F1F5F9',
+        'status-progress': '#2563EB',
+        'status-progress-bg': '#EFF6FF',
+        'status-testing': '#B45309',
+        'status-testing-bg': '#FFFBEB',
+        'status-resolved': '#15803D',
+        'status-resolved-bg': '#F0FDF4',
+        'priority-critical': '#B91C1C',
+        'priority-critical-bg': '#FEF2F2',
+        'priority-high': '#C2410C',
+        'priority-high-bg': '#FFF7ED',
+        'priority-medium': '#B45309',
+        'priority-medium-bg': '#FFFBEB',
+        'priority-low': '#475569',
+        'priority-low-bg': '#F1F5F9',
+        'light-primary': '#4F46E5',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF2FF',
+        'light-on-primary-container': '#312E81',
+        'light-secondary': '#475569',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F1F5F9',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#7C3AED',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F5F3FF',
+        'light-on-tertiary-container': '#4C1D95',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#818CF8',
+        'dark-primary': '#818CF8',
+        'dark-on-primary': '#1E1B4B',
+        'dark-primary-container': '#312E81',
+        'dark-on-primary-container': '#E0E7FF',
+        'dark-secondary': '#94A3B8',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#A78BFA',
+        'dark-on-tertiary': '#2E1065',
+        'dark-tertiary-container': '#4C1D95',
+        'dark-on-tertiary-container': '#EDE9FE',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#09090B',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#111114',
+        'dark-surface-dim': '#09090B',
+        'dark-surface-bright': '#27272A',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#1F1F23',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#3F3F46',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#27272A',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#4F46E5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'ease-in',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="hidden lg:flex lg:w-60 lg:flex-col min-h-[1024px] bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant dark:border-dark-outline-variant shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-14 px-4 flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <a href="#" class="flex items-center gap-2.5 text-light-on-surface dark:text-dark-on-surface">
+          <div class="w-7 h-7 rounded-sm bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"></path><path d="M14.12 3.88 16 2"></path><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"></path><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"></path><path d="M12 20v-9"></path><path d="M6.53 9C4.6 8.8 3 7.1 3 5"></path><path d="M6 13H2"></path><path d="M3 21c0-2.1 1.7-3.9 3.8-4"></path><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"></path><path d="M22 13h-4"></path><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"></path></svg>
+          </div>
+          <span class="font-headline text-title-lg">BugDesk</span>
+        </a>
+        <button type="button" aria-label="Collapse sidebar" class="p-1 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+        </button>
+      </div>
+
+      <div class="px-3 pt-3 pb-2">
+        <button type="button" class="w-full px-2.5 py-2 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between text-left hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-5 h-5 rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0">AE</span>
+            <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Acme Engineering</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+        </button>
+      </div>
+
+      <nav aria-label="Primary" class="flex-1 px-3 py-2 flex flex-col gap-1">
+        <a href="#" aria-current="page" class="flex items-center gap-2.5 px-2.5 py-2 rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
+          <span>Overview</span>
+        </a>
+        <a href="../all-issues/AllIssues.html" class="flex items-center justify-between px-2.5 py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span>All Issues</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums">42</span>
+        </a>
+        <a href="../kanban-board/KanbanBoard.html" class="flex items-center gap-2.5 px-2.5 py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M8 7v7"></path><path d="M12 7v4"></path><path d="M16 7v9"></path></svg>
+          <span>Kanban Board</span>
+        </a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>
+          <span>Projects</span>
+        </a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+          <span>Analytics</span>
+        </a>
+        <a href="#" class="flex items-center gap-2.5 px-2.5 py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="p-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">ML</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate">Maya Lin</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">maya@bugdesk.dev</p>
+          </div>
+        </div>
+        <button type="button" aria-label="Log out" class="p-1.5 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation -->
+      <header class="sticky top-0 z-20 h-14 px-4 lg:px-6 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" aria-label="Open navigation" class="lg:hidden p-1.5 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">
+            <span class="hidden sm:inline">Acme Engineering</span>
+            <span class="hidden sm:inline">/</span>
+            <span class="text-light-on-surface dark:text-dark-on-surface font-medium">Overview</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div class="relative hidden md:flex items-center w-64">
+            <svg class="w-4 h-4 absolute left-2.5 text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="search" placeholder="Search issues..." class="w-full pl-8 pr-11 py-1.5 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline font-body text-body-sm focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+            <kbd class="absolute right-2 px-1.5 py-0.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">⌘K</kbd>
+          </div>
+
+          <button type="button" onclick="document.documentElement.classList.toggle(&#39;dark&#39;)" aria-label="Toggle theme" class="inline-flex items-center justify-center w-8 h-8 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          </button>
+
+          <div class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md flex items-center justify-center">ML</div>
+
+          <a href="../create-issue/CreateIssue.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-colors duration-state-change">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">New Issue</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-4 lg:p-6 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Welcome back, Maya</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Track active defects, resolution velocity, and project health across your workspace.</p>
+          </div>
+          <div class="flex items-center gap-2.5 self-start sm:self-auto">
+            <select aria-label="Date range" class="px-3 py-1.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option>Last 30 days</option>
+              <option>Last 7 days</option>
+              <option>Last 90 days</option>
+            </select>
+            <a href="../create-issue/CreateIssue.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+              <span>New Issue</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Compact KPI Cards -->
+        <section aria-label="Key metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Issues</span>
+              <svg class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">148</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">+14 this month</span>
+            </div>
+          </article>
+
+          <article class="h-full p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Open Issues</span>
+              <span class="w-2 h-2 rounded-full bg-status-open"></span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">42</span>
+              <span class="font-label text-label-sm text-priority-high tabular-nums">6 critical</span>
+            </div>
+          </article>
+
+          <article class="h-full p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">In Progress</span>
+              <span class="w-2 h-2 rounded-full bg-status-progress"></span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">27</span>
+              <span class="font-label text-label-sm text-status-progress tabular-nums">9 in testing</span>
+            </div>
+          </article>
+
+          <article class="h-full p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Resolved Issues</span>
+              <span class="w-2 h-2 rounded-full bg-status-resolved"></span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">79</span>
+              <span class="font-label text-label-sm text-status-resolved tabular-nums">53.4% rate</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Charts Row -->
+        <section aria-label="Issue analytics" class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+          <!-- Line Chart: Issue Trends -->
+          <div class="lg:col-span-1 p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Issue Trends</h2>
+              <div class="flex items-center gap-3 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-light-primary"></span>Created</span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-status-resolved"></span>Resolved</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 320 140" class="w-full h-36" aria-label="Issue trends line chart">
+              <line x1="24" y1="20" x2="310" y2="20" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+              <line x1="24" y1="60" x2="310" y2="60" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+              <line x1="24" y1="100" x2="310" y2="100" stroke="#E2E8F0"></line>
+              <polyline fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="30,82 76,68 122,74 168,48 214,54 260,36 304,42"></polyline>
+              <polyline fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="30,92 76,84 122,78 168,66 214,60 260,48 304,34"></polyline>
+              <text x="30" y="122" font-size="10" fill="#64748B">Mon</text>
+              <text x="122" y="122" font-size="10" fill="#64748B">Wed</text>
+              <text x="214" y="122" font-size="10" fill="#64748B">Fri</text>
+              <text x="292" y="122" font-size="10" fill="#64748B">Sun</text>
+            </svg>
+          </div>
+
+          <!-- Bar Chart: Issues by Priority -->
+          <div class="p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Issues by Priority</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">69 active</span>
+            </div>
+            <div class="flex flex-col gap-3 py-1">
+              <div class="flex items-center gap-3">
+                <span class="w-16 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Critical</span>
+                <div class="flex-1 h-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-priority-critical" style="width: 18%;"></div>
+                </div>
+                <span class="w-7 text-right font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">12</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-16 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">High</span>
+                <div class="flex-1 h-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-priority-high" style="width: 34%;"></div>
+                </div>
+                <span class="w-7 text-right font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">23</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-16 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Medium</span>
+                <div class="flex-1 h-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-priority-medium" style="width: 38%;"></div>
+                </div>
+                <span class="w-7 text-right font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">26</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-16 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Low</span>
+                <div class="flex-1 h-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+                  <div class="h-full rounded-full bg-priority-low" style="width: 12%;"></div>
+                </div>
+                <span class="w-7 text-right font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">8</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Donut Chart: Status Distribution -->
+          <div class="p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Status Distribution</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">148 total</span>
+            </div>
+            <div class="flex items-center gap-5">
+              <svg viewBox="0 0 100 100" class="w-28 h-28 shrink-0" aria-label="Issue status donut chart">
+                <circle cx="50" cy="50" r="36" fill="none" stroke="#E2E8F0" stroke-width="12"></circle>
+                <circle cx="50" cy="50" r="36" fill="none" stroke="#15803D" stroke-width="12" stroke-dasharray="120 226" stroke-dashoffset="0" transform="rotate(-90 50 50)"></circle>
+                <circle cx="50" cy="50" r="36" fill="none" stroke="#2563EB" stroke-width="12" stroke-dasharray="42 226" stroke-dashoffset="-120" transform="rotate(-90 50 50)"></circle>
+                <circle cx="50" cy="50" r="36" fill="none" stroke="#B45309" stroke-width="12" stroke-dasharray="18 226" stroke-dashoffset="-162" transform="rotate(-90 50 50)"></circle>
+                <circle cx="50" cy="50" r="36" fill="none" stroke="#475569" stroke-width="12" stroke-dasharray="46 226" stroke-dashoffset="-180" transform="rotate(-90 50 50)"></circle>
+                <text x="50" y="54" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">148</text>
+              </svg>
+              <div class="flex-1 flex flex-col gap-2 font-label text-label-md">
+                <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2 h-2 rounded-full bg-status-open"></span>Open</span><span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">42</span></div>
+                <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2 h-2 rounded-full bg-status-progress"></span>In Progress</span><span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">27</span></div>
+                <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2 h-2 rounded-full bg-status-testing"></span>Testing</span><span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">9</span></div>
+                <div class="flex items-center justify-between"><span class="flex items-center gap-1.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2 h-2 rounded-full bg-status-resolved"></span>Resolved</span><span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">70</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Grid: Recent Issues + Project Progress & Activity -->
+        <section class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <!-- Recent Issues Table -->
+          <div class="xl:col-span-2 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded overflow-hidden flex flex-col">
+            <div class="px-4 py-3 border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Recent Issues</h2>
+              <a href="../all-issues/AllIssues.html" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">View all issues</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                    <th scope="col" class="px-4 py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">ID</th>
+                    <th scope="col" class="px-4 py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Title</th>
+                    <th scope="col" class="px-4 py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Priority</th>
+                    <th scope="col" class="px-4 py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Status</th>
+                    <th scope="col" class="px-4 py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Assignee</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-2.5 whitespace-nowrap font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">BUG-001</td>
+                    <td class="px-4 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface font-medium"><a href="../issue-details/IssueDetails.html" class="hover:text-light-primary">Login authentication failure</a></td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-priority-critical-bg text-priority-critical font-label text-label-md">Critical</span></td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-status-progress-bg text-status-progress font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-status-progress"></span>In Progress</span></td>
+                    <td class="px-4 py-2.5 whitespace-nowrap font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Maya Lin</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-2.5 whitespace-nowrap font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">BUG-002</td>
+                    <td class="px-4 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface font-medium">API response timeout</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-priority-high-bg text-priority-high font-label text-label-md">High</span></td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-status-open-bg text-status-open font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-status-open"></span>Open</span></td>
+                    <td class="px-4 py-2.5 whitespace-nowrap font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Liam Chen</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-2.5 whitespace-nowrap font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">BUG-003</td>
+                    <td class="px-4 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface font-medium">Mobile navigation overflow</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-priority-medium-bg text-priority-medium font-label text-label-md">Medium</span></td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-status-testing-bg text-status-testing font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-status-testing"></span>Testing</span></td>
+                    <td class="px-4 py-2.5 whitespace-nowrap font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sofia Patel</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-2.5 whitespace-nowrap font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">BUG-004</td>
+                    <td class="px-4 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface font-medium">Invalid form validation</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-priority-high-bg text-priority-high font-label text-label-md">High</span></td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-status-open-bg text-status-open font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-status-open"></span>Open</span></td>
+                    <td class="px-4 py-2.5 whitespace-nowrap font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Noah Kim</td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change">
+                    <td class="px-4 py-2.5 whitespace-nowrap font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">BUG-005</td>
+                    <td class="px-4 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface font-medium">Database connection failure</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-priority-critical-bg text-priority-critical font-label text-label-md">Critical</span></td>
+                    <td class="px-4 py-2.5 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-status-resolved-bg text-status-resolved font-label text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-status-resolved"></span>Resolved</span></td>
+                    <td class="px-4 py-2.5 whitespace-nowrap font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Maya Lin</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right Column: Project Progress & Activity Timeline -->
+          <div class="flex flex-col gap-4">
+            <div class="p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Project Progress</h2>
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-label text-label-md"><span class="text-light-on-surface dark:text-dark-on-surface">E-commerce Platform</span><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">68%</span></div>
+                  <div class="h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width: 68%;"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-label text-label-md"><span class="text-light-on-surface dark:text-dark-on-surface">Authentication Service</span><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">54%</span></div>
+                  <div class="h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width: 54%;"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-label text-label-md"><span class="text-light-on-surface dark:text-dark-on-surface">Admin Dashboard</span><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">82%</span></div>
+                  <div class="h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden"><div class="h-full bg-status-resolved rounded-full" style="width: 82%;"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-label text-label-md"><span class="text-light-on-surface dark:text-dark-on-surface">Customer Portal</span><span class="text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">45%</span></div>
+                  <div class="h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden"><div class="h-full bg-light-primary rounded-full" style="width: 45%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+              <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Recent Activity</h2>
+              <ul class="flex flex-col gap-3">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 mt-1.5 rounded-full bg-status-progress shrink-0"></span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"><span class="font-medium">Maya Lin</span> moved <span class="font-mono text-mono-sm">BUG-001</span> to In Progress</p>
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">18m ago</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 mt-1.5 rounded-full bg-status-testing shrink-0"></span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"><span class="font-medium">Sofia Patel</span> moved <span class="font-mono text-mono-sm">BUG-003</span> to Testing</p>
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">1h ago</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 mt-1.5 rounded-full bg-status-resolved shrink-0"></span>
+                  <div class="min-w-0">
+                    <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"><span class="font-medium">Maya Lin</span> resolved <span class="font-mono text-mono-sm">BUG-005</span></p>
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">3h ago</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

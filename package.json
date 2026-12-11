@@ -1,0 +1,12 @@
+{
+  "name": "bugdesk",
+  "private": true,
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently --kill-others -n api,ui \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "test": "npm test -w server",
+    "db:ping": "npm run db:ping -w server"
+  },
+  "devDependencies": {"concurrently": "^9.2.1"}
+}

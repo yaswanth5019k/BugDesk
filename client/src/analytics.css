@@ -1,0 +1,14 @@
+.content,.insights,.chart-card,.metric,.plot{min-width:0}
+.insight-heading,.insight-filters,.metric-label,.project-meter>div:first-child,.chart-key,.chart-key span,.dist-list li>span,.issue-tag,.insight-heading a{display:flex;align-items:center;gap:8px}
+.insight-heading,.metric-label,.project-meter>div:first-child{justify-content:space-between}
+.insight-heading{gap:18px;align-items:flex-start}.insight-heading h1{margin-bottom:6px}.insight-heading p{margin:0;color:#475569}.insight-heading a{white-space:nowrap}
+.insight-filters{margin:20px 0 16px;gap:16px;flex-wrap:wrap}.insight-filters label{color:#475569;font-size:12px}.insight-filters select{color:#0f172a;font-size:14px}
+.insights .metric{position:relative;overflow:hidden}.metric-label{color:#475569;font-weight:600}.metric-label svg{color:#4f46e5}.metric strong{margin:6px 0 0}.spark{height:26px;margin-top:8px}.spark-caption{font-size:10px}
+.insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chart-card{margin:0;padding:20px}.full-chart{grid-column:1/-1}.chart-card h2{margin:0}.chart-card>small{display:block;margin:3px 0 10px}.chart-card a{text-decoration:none}.chart-card a:hover{text-decoration:underline}
+.chart-key{gap:12px;flex-wrap:wrap;font-size:12px;color:#475569}.chart-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}.ring,.rate-ring{position:relative}.ring-center,.rate-ring strong{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none}.ring-center strong,.rate-ring strong{font-size:25px;letter-spacing:-.04em}
+.dist-list{padding:0;margin:8px 0 0;list-style:none}.dist-list li{display:grid;grid-template-columns:1fr auto 48px;gap:12px;align-items:center;padding:3px 0}.dist-list small{text-align:right}
+.project-meter{padding:12px 0}.progress-track{height:7px;background:#e2e8f0;border-radius:8px;overflow:hidden;margin:6px 0}.progress-track>span{display:block;height:100%;background:#4f46e5;border-radius:8px;animation:grow-meter .4s ease-out;transform-origin:left;transition:width .3s}@keyframes grow-meter{from{transform:scaleX(0)}}
+.rate-ring{width:145px;margin:18px auto 0}.rate-ring svg{display:block;width:100%}.centered{text-align:center}.issue-tag{display:inline-flex;font-weight:550;font-size:12px}.board h2 .chart-dot{margin-right:6px}.board .project-name{display:flex;align-items:center;gap:6px;margin:8px 0}.board-summary{max-width:400px;margin-bottom:18px}.plot{margin-top:10px}.plot svg:focus-visible{outline:2px solid #4f46e5}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.insight-grid{grid-template-columns:minmax(0,1fr)}.chart-card{padding:14px}.insight-heading{flex-wrap:wrap}.content{width:100%}}
+@media(prefers-reduced-motion:reduce){.progress-track>span{animation:none;transition:none}}

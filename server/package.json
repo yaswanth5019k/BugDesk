@@ -1,0 +1,23 @@
+{
+  "name": "@bugdesk/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "db:ping": "node --env-file-if-exists=.env src/ping.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^6.20.0",
+    "mongoose": "^8.24.13"
+  },
+  "devDependencies": {
+    "mongodb-memory-server-core": "^10.4.3"
+  }
+}

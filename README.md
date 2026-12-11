@@ -55,3 +55,15 @@ The API returns 400 for invalid issue and project fields, 401 for a missing or i
 ## Analytics
 
 Open Analytics in the sidebar, or select a project name for its details. GET /api/analytics accepts days (7, 30 or 90), project (optional owned project ID), and cohort (all or period). The dashboard and project details show current inventory across all dates. Their period selector controls the activity chart and sparklines. On Analytics, inventory measures cover issues created in the selected window. Activity charts count events on their actual UTC dates, including resolutions of older issues and repeated resolutions after reopening. Deleting an issue removes its events from these reports. Average resolution time uses elapsed hours from creation to latest resolution for currently resolved issues with a timestamp. All rates use the scoped issue count as denominator.
+
+## Populate a development workspace
+
+The optional fictional demonstration dataset contains 128 individually authored engineering issues across Nexus Commerce (28), AuthGuard (22), Pulse Analytics (20), CloudSync (18), PayFlow (24) and DevPortal (16). Dates are relative to the seed run and span roughly three months. Activity records describe fictional workflow transitions and use the selected account as reporter and actor. Statuses, priorities, completion rates and charts are read by the same APIs as user-created work.
+
+From the repository root, run:
+
+~~~sh
+npm run seed:workspace -w server
+~~~
+
+The command uses the ignored server/.env and requires bugdesk_db. It selects the sole existing account. For a database with multiple users, pass an existing BugDesk user document ID using npm run seed:workspace -w server -- --owner <user-object-id>. No password or registration is needed. One transaction reserves issue numbers from the application counter and inserts the projects and issues. Stable per-owner project IDs make a repeat run a no-op and preserve subsequent edits. If only part of the project set exists, or an unrelated project has a requested name, the command stops without replacing records.

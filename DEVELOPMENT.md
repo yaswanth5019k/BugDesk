@@ -27,3 +27,7 @@ No Code0 activity has been recorded as completed. The isolated integration suite
 ## Analytics verification
 
 The production build succeeded. The isolated HTTP integration suite passed all three tests, including assertions for analytics ownership, creation and resolution counts, reopen history, priority changes, project completion, date cohorts and deletion. Headless Chrome rendered the built dashboard at 1366 px and Analytics, project details and Kanban at 390 px using records created through the API on a disposable replica set. Both Analytics filters were exercised. All four routes fit the viewport without page-level horizontal overflow or uncaught browser errors. Desktop and phone screenshots were inspected. The live frontend proxy returned HTTP 200 for the Atlas-backed health check and 401 for an unsigned analytics request.
+
+## Workspace population
+
+Inserted six fictional projects and 128 issues for the existing Atlas account in one transaction. Live readback confirmed 24 Open, 16 In Progress, 9 Testing and 79 Resolved, with 12 Critical, 34 High, 52 Medium and 30 Low. Pre-run and post-run document fingerprints matched for the existing user, project and issue. The workspace contained seven projects and 129 issues after the insert. An isolated integration test verified authenticated REST reads, repeat execution, historical timestamps and chart totals.

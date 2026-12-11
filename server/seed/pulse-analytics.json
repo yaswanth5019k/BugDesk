@@ -1,0 +1,192 @@
+{
+  "name": "Pulse Analytics",
+  "description": "Business reporting workspace for event ingestion, metric definitions, interactive dashboards and scheduled reports.",
+  "statuses": [
+    4,
+    4,
+    2,
+    10
+  ],
+  "issues": [
+    {
+      "title": "Late-arriving events double the recognized revenue metric",
+      "category": "Database",
+      "priority": "Critical",
+      "stepsToReproduce": "Ingest a settled reporting batch followed by its late-event reconciliation.",
+      "expectedBehavior": "Reconciliation adjusts the original revenue bucket once.",
+      "actualBehavior": "The published revenue total includes both the original and reconciled values.",
+      "description": "The published revenue total includes both the original and reconciled values. The published month total increases again even though reconciliation represents an adjustment to an existing batch."
+    },
+    {
+      "title": "Timezone conversion assigns month-end sales to the next period",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Generate a monthly sales report across the UTC boundary in the business timezone.",
+      "expectedBehavior": "Month-end sales belong to their local reporting month.",
+      "actualBehavior": "The monthly summary assigns the final local evening to the next month.",
+      "description": "The monthly summary assigns the final local evening to the next month. The monthly report and the day-level chart disagree on sales around the reporting boundary."
+    },
+    {
+      "title": "Saved audience filter is dropped from scheduled reports",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Schedule a report from a filtered audience view and inspect its first delivery.",
+      "expectedBehavior": "The scheduled results retain the saved audience restriction.",
+      "actualBehavior": "Delivery includes totals for every audience.",
+      "description": "Delivery includes totals for every audience. Recipients get a report with a materially broader business scope than the one approved in the builder."
+    },
+    {
+      "title": "Ingestion checkpoint advances before the batch is durable",
+      "category": "Database",
+      "priority": "High",
+      "stepsToReproduce": "Pause a staging import at its commit boundary and resume the job.",
+      "expectedBehavior": "Resume begins after the last durable batch.",
+      "actualBehavior": "The checkpoint skips a segment missing from the event table.",
+      "description": "The checkpoint skips a segment missing from the event table. A resumed import can report completion despite a visible gap in the event sequence."
+    },
+    {
+      "title": "Quarterly report saturates the shared query pool",
+      "category": "Performance",
+      "priority": "High",
+      "stepsToReproduce": "Run the quarterly comparison alongside a standard dashboard refresh.",
+      "expectedBehavior": "Interactive queries retain capacity during a long report.",
+      "actualBehavior": "Dashboard queries queue until the quarterly job ends.",
+      "description": "Dashboard queries queue until the quarterly job ends. Users viewing small dashboards experience loading delays while an unrelated scheduled report runs."
+    },
+    {
+      "title": "Tooltip date differs from the selected daily bucket",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Hover a daily trend near midnight from a western timezone.",
+      "expectedBehavior": "Tooltip and axis use the same reporting date.",
+      "actualBehavior": "The tooltip shows the preceding calendar date.",
+      "description": "The tooltip shows the preceding calendar date. Investigators can select the correct point yet report the wrong day when copying its tooltip."
+    },
+    {
+      "title": "Missing observations are plotted as measured zeroes",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Open a metric with a known ingestion gap and inspect its trend.",
+      "expectedBehavior": "The chart marks the gap as unavailable.",
+      "actualBehavior": "A zero point implies that activity was measured and absent.",
+      "description": "A zero point implies that activity was measured and absent. An ingestion outage presents as a sudden decline in business activity."
+    },
+    {
+      "title": "Category subtotal ignores the active currency conversion",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Convert a multi-currency report and expand one category subtotal.",
+      "expectedBehavior": "The subtotal uses the same conversion date as the grand total.",
+      "actualBehavior": "Expanded rows show raw amounts alongside converted totals.",
+      "description": "Expanded rows show raw amounts alongside converted totals. The expanded breakdown cannot be reconciled with its converted total in the summary."
+    },
+    {
+      "title": "Report builder resets grouping after preview",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Group by channel, preview the report and return to editing.",
+      "expectedBehavior": "The selected grouping remains available for editing.",
+      "actualBehavior": "The builder falls back to its default daily grouping.",
+      "description": "The builder falls back to its default daily grouping. Analysts have to recreate their grouping every time they inspect a draft."
+    },
+    {
+      "title": "Segment cache refresh blocks unrelated dashboards",
+      "category": "Performance",
+      "priority": "Medium",
+      "stepsToReproduce": "Refresh a large saved segment while opening a dashboard for a different segment.",
+      "expectedBehavior": "Unrelated dashboards continue to use their own cached results.",
+      "actualBehavior": "Both views wait on the same refresh lock.",
+      "description": "Both views wait on the same refresh lock. An expensive segment rebuild delays customers whose dashboards do not query that segment."
+    },
+    {
+      "title": "CSV export rounds conversion rates to whole numbers",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Export a funnel with a sub-one-percent conversion rate.",
+      "expectedBehavior": "The CSV preserves fractional percentage precision.",
+      "actualBehavior": "Low conversion rates are rounded down to zero.",
+      "description": "Low conversion rates are rounded down to zero. Downstream spreadsheets interpret small but measurable funnel conversions as no conversions."
+    },
+    {
+      "title": "Pinned dashboard panels lose their custom ordering",
+      "category": "Database",
+      "priority": "Medium",
+      "stepsToReproduce": "Reorder pinned panels, save, and reopen the dashboard.",
+      "expectedBehavior": "The saved panel sequence is restored.",
+      "actualBehavior": "Panels are sorted by creation date on reload.",
+      "description": "Panels are sorted by creation date on reload. The saved dashboard opens successfully but the analyst’s most important panel moves out of view."
+    },
+    {
+      "title": "Weekly comparison includes a partial current week",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Compare two completed weeks while the current week is still in progress.",
+      "expectedBehavior": "Both comparison periods contain seven completed days.",
+      "actualBehavior": "The current partial week replaces the last complete week.",
+      "description": "The current partial week replaces the last complete week. A normal midweek decline appears where the comparison promises equivalent completed periods."
+    },
+    {
+      "title": "Cross-filtering a chart leaves an old selection highlighted",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Select a channel in one chart and clear it from the filter toolbar.",
+      "expectedBehavior": "The chart highlight clears with the toolbar filter.",
+      "actualBehavior": "The old channel remains visually selected.",
+      "description": "The old channel remains visually selected. The visual selection suggests the series is filtered after the totals have returned to their baseline."
+    },
+    {
+      "title": "Legend clips long acquisition channel names",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Open a channel breakdown with a long referral source label.",
+      "expectedBehavior": "The full channel name remains available on focus.",
+      "actualBehavior": "The legend truncates the name without an accessible expansion.",
+      "description": "The legend truncates the name without an accessible expansion. Similar referral labels become indistinguishable when they share their first several characters."
+    },
+    {
+      "title": "Chart tooltip crosses the right edge on phones",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Inspect the final point of a trend on a narrow phone.",
+      "expectedBehavior": "The tooltip stays within the viewport.",
+      "actualBehavior": "The metric value is clipped beyond the right edge.",
+      "description": "The metric value is clipped beyond the right edge. The affected point is usually the latest observation, which is the value readers inspect first."
+    },
+    {
+      "title": "Print view separates chart headings from their plots",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Print a report with several charts on adjacent pages.",
+      "expectedBehavior": "Each heading stays with its chart.",
+      "actualBehavior": "A heading is left at the bottom of the previous page.",
+      "description": "A heading is left at the bottom of the previous page. The printed report makes it difficult to identify the metric on the following page."
+    },
+    {
+      "title": "Report picker retains an obsolete search hint",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Switch the report picker from metrics to saved dashboards.",
+      "expectedBehavior": "The search hint describes dashboard names.",
+      "actualBehavior": "The hint still asks for a metric identifier.",
+      "description": "The hint still asks for a metric identifier. The hint directs users toward identifiers that the current picker does not search."
+    },
+    {
+      "title": "Compact KPI labels overlap their comparison period",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Enable compact density for a metric with a long label.",
+      "expectedBehavior": "The label wraps independently of the comparison period.",
+      "actualBehavior": "The period text is drawn on top of the final word.",
+      "description": "The period text is drawn on top of the final word. The period annotation becomes unreadable on the compact cards used in dense reports."
+    },
+    {
+      "title": "Keyboard focus disappears when a chart legend collapses",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Focus a legend item and collapse its group using the keyboard.",
+      "expectedBehavior": "Focus returns to the group disclosure control.",
+      "actualBehavior": "The next Tab starts at the beginning of the dashboard.",
+      "description": "The next Tab starts at the beginning of the dashboard. Keyboard users lose their reading position when simplifying a busy chart."
+    }
+  ]
+}

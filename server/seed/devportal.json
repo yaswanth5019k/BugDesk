@@ -1,0 +1,156 @@
+{
+  "name": "DevPortal",
+  "description": "Internal engineering portal for API references, service health, ownership metadata and release workflows.",
+  "statuses": [
+    6,
+    2,
+    2,
+    6
+  ],
+  "issues": [
+    {
+      "title": "Production release checklist skips the required approval stage",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Run the release workflow fixture for a service requiring approval.",
+      "expectedBehavior": "The release stays pending until its approval is recorded.",
+      "actualBehavior": "The checklist marks the release ready immediately after validation.",
+      "description": "The checklist marks the release ready immediately after validation. Release operators see a ready state without a corresponding approval event in the workflow record."
+    },
+    {
+      "title": "Service ownership import removes existing on-call mappings",
+      "category": "Database",
+      "priority": "High",
+      "stepsToReproduce": "Import an ownership update containing unchanged teams and renamed services.",
+      "expectedBehavior": "Existing on-call mappings survive the metadata update.",
+      "actualBehavior": "Renamed services lose their escalation mapping.",
+      "description": "Renamed services lose their escalation mapping. The directory still names an owner while incident responders have no matching escalation target."
+    },
+    {
+      "title": "Incident alerts route to the archived service team",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Transfer service ownership and trigger a staging health alert.",
+      "expectedBehavior": "The notification goes to the active owner recorded in the catalog.",
+      "actualBehavior": "The delivery log routes the alert to the previous team.",
+      "description": "The delivery log routes the alert to the previous team. The alert reaches a team that can no longer acknowledge incidents for the service."
+    },
+    {
+      "title": "API reference selects the oldest published version",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Open an unversioned reference link after publishing a new stable version.",
+      "expectedBehavior": "The version picker defaults to the latest stable reference.",
+      "actualBehavior": "The portal opens the first version published.",
+      "description": "The portal opens the first version published. Developers following the default reference can build against deprecated request and response fields."
+    },
+    {
+      "title": "Health summary treats missing telemetry as healthy",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Pause a staging service heartbeat and open the health summary.",
+      "expectedBehavior": "Stale telemetry displays as unknown with its last observation time.",
+      "actualBehavior": "The summary continues to show a healthy check.",
+      "description": "The summary continues to show a healthy check. A missing signal is presented as a successful observation to incident responders."
+    },
+    {
+      "title": "Documentation build rerenders unchanged service references",
+      "category": "Performance",
+      "priority": "Medium",
+      "stepsToReproduce": "Edit one service description and trigger the documentation build.",
+      "expectedBehavior": "Only pages affected by the description change are rebuilt.",
+      "actualBehavior": "Every service reference is rendered again.",
+      "description": "Every service reference is rendered again. Small documentation edits compete with release builds for the shared worker queue."
+    },
+    {
+      "title": "Workflow retry drops the selected deployment environment",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Retry a failed staging workflow from its run detail page.",
+      "expectedBehavior": "The retry retains the environment selected for the initial run.",
+      "actualBehavior": "The environment selector falls back to the workspace default.",
+      "description": "The environment selector falls back to the workspace default. A retried job no longer carries the deployment context displayed on the original run."
+    },
+    {
+      "title": "Endpoint search ignores documented operation aliases",
+      "category": "Database",
+      "priority": "Medium",
+      "stepsToReproduce": "Search the API catalog using an alias included in the published specification.",
+      "expectedBehavior": "The canonical operation appears in the search results.",
+      "actualBehavior": "Only the canonical name is indexed.",
+      "description": "Only the canonical name is indexed. Developers using the published alias cannot navigate directly to the operation it identifies."
+    },
+    {
+      "title": "Runbook links break when a service slug changes",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Rename a service and open a previously saved runbook URL.",
+      "expectedBehavior": "The old slug redirects to the current runbook.",
+      "actualBehavior": "The bookmarked URL opens a missing-service page.",
+      "description": "The bookmarked URL opens a missing-service page. Operational bookmarks go stale after a catalog rename even though the runbook content still exists."
+    },
+    {
+      "title": "Build log viewer scrolls back to the first line on refresh",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Scroll to a failed build step and wait for a log refresh.",
+      "expectedBehavior": "The viewer anchors to the selected step.",
+      "actualBehavior": "A refresh jumps back to the beginning of the log.",
+      "description": "A refresh jumps back to the beginning of the log. Engineers following a failing step repeatedly lose their place while later logs stream in."
+    },
+    {
+      "title": "Copy action includes the shell prompt in CLI snippets",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Copy a multiline shell example from the API quickstart.",
+      "expectedBehavior": "The clipboard contains only the command text.",
+      "actualBehavior": "Each pasted command begins with the decorative prompt.",
+      "description": "Each pasted command begins with the decorative prompt. Pasted examples need manual cleanup before they can be used in a terminal."
+    },
+    {
+      "title": "Endpoint tags wrap across the method badge",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Open the API index on a tablet with a long endpoint tag.",
+      "expectedBehavior": "Tags wrap below the summary without hiding the HTTP method.",
+      "actualBehavior": "The last tag overlaps the method badge.",
+      "description": "The last tag overlaps the method badge. The endpoint method becomes difficult to distinguish during a quick scan of the reference."
+    },
+    {
+      "title": "Service status timestamp lacks a timezone indicator",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Compare the service health timestamp with a UTC deployment entry.",
+      "expectedBehavior": "The health timestamp displays its timezone.",
+      "actualBehavior": "The time appears without a timezone and is ambiguous during handoff.",
+      "description": "The time appears without a timezone and is ambiguous during handoff. Incident handoffs require manual timezone clarification before responders can compare events."
+    },
+    {
+      "title": "Empty build history lacks a workflow shortcut",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Open build history for a newly onboarded service.",
+      "expectedBehavior": "The empty state links to the first workflow run.",
+      "actualBehavior": "The page only shows an empty list of runs.",
+      "description": "The page only shows an empty list of runs. A service owner has to leave the empty view and find the workflow page through navigation."
+    },
+    {
+      "title": "Keyboard navigation skips the API version selector",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Tab through the documentation toolbar from the search field.",
+      "expectedBehavior": "The version selector can be reached before the reference content.",
+      "actualBehavior": "Focus jumps directly into the first endpoint.",
+      "description": "Focus jumps directly into the first endpoint. Developers relying on keyboard input cannot change versions from the reference toolbar."
+    },
+    {
+      "title": "Runbook heading links retain trailing punctuation",
+      "category": "Frontend",
+      "priority": "Low",
+      "stepsToReproduce": "Copy a deep link to a runbook heading ending in a question mark.",
+      "expectedBehavior": "The copied anchor matches the rendered heading identifier.",
+      "actualBehavior": "The copied link retains punctuation omitted from the target anchor.",
+      "description": "The copied link retains punctuation omitted from the target anchor. Links shared in engineering notes land at the top of the runbook instead of the referenced section."
+    }
+  ]
+}

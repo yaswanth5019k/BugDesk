@@ -1,0 +1,210 @@
+{
+  "name": "AuthGuard",
+  "description": "Identity service for sign-in, access decisions, session renewal and account lifecycle management.",
+  "statuses": [
+    1,
+    2,
+    1,
+    18
+  ],
+  "issues": [
+    {
+      "title": "Revoked sessions remain active after account suspension",
+      "category": "Backend",
+      "priority": "Critical",
+      "stepsToReproduce": "Suspend a test identity with an active session and inspect the revocation audit.",
+      "expectedBehavior": "All sessions are invalidated when suspension completes.",
+      "actualBehavior": "The identity remains listed with an active session after suspension.",
+      "description": "The identity remains listed with an active session after suspension. Administrators cannot confirm containment from the suspension workflow while sessions remain active."
+    },
+    {
+      "title": "Role removal leaves elevated permissions in policy cache",
+      "category": "Backend",
+      "priority": "Critical",
+      "stepsToReproduce": "Remove a role from a test account and compare its policy preview with the directory.",
+      "expectedBehavior": "The effective permissions reflect the role removal immediately.",
+      "actualBehavior": "The cached preview continues to grant the removed role.",
+      "description": "The cached preview continues to grant the removed role. The directory and the effective-access preview disagree during an access review."
+    },
+    {
+      "title": "Key rotation interrupts authentication across healthy clients",
+      "category": "Backend",
+      "priority": "Critical",
+      "stepsToReproduce": "Run a scheduled signing-key rollover in staging and monitor session validation.",
+      "expectedBehavior": "Healthy sessions continue to validate during the overlap window.",
+      "actualBehavior": "All clients using the previous key are signed out at once.",
+      "description": "All clients using the previous key are signed out at once. The rollover produces a coordinated sign-in interruption across otherwise healthy devices."
+    },
+    {
+      "title": "Concurrent registration creates duplicate directory profiles",
+      "category": "Database",
+      "priority": "High",
+      "stepsToReproduce": "Run the duplicate-registration integration case for one normalized email.",
+      "expectedBehavior": "One directory identity owns the address.",
+      "actualBehavior": "Two profiles appear in the provisioning report.",
+      "description": "Two profiles appear in the provisioning report. Provisioning tools cannot decide which profile should receive subsequent directory updates."
+    },
+    {
+      "title": "Refresh renewal fails after a successful device approval",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Approve a new device and allow its session to renew normally.",
+      "expectedBehavior": "Renewal preserves the approved device association.",
+      "actualBehavior": "The identity service rejects the renewed session as unapproved.",
+      "description": "The identity service rejects the renewed session as unapproved. Approval succeeds on the device screen, but normal background renewal sends the user through enrollment again."
+    },
+    {
+      "title": "Directory restore reactivates archived service identities",
+      "category": "Database",
+      "priority": "High",
+      "stepsToReproduce": "Restore a staging snapshot containing archived service principals.",
+      "expectedBehavior": "Archived principals retain their inactive lifecycle state.",
+      "actualBehavior": "The restore summary marks archived entries active.",
+      "description": "The restore summary marks archived entries active. Restoration changes identity lifecycle state even though no reactivation was approved."
+    },
+    {
+      "title": "Account recovery notification goes to the former address",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Complete a verified email change and request a recovery notice.",
+      "expectedBehavior": "The notice is delivered to the newly verified address.",
+      "actualBehavior": "Delivery logs still identify the prior address.",
+      "description": "Delivery logs still identify the prior address. The account-change audit succeeds while recovery correspondence still uses stale contact data."
+    },
+    {
+      "title": "Group synchronization removes manually assigned permissions",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Assign a manual role and run a directory group sync.",
+      "expectedBehavior": "The sync updates only group-managed assignments.",
+      "actualBehavior": "The manually assigned role disappears with the old group mapping.",
+      "description": "The manually assigned role disappears with the old group mapping. Manual entitlements disappear during a routine import that should only reconcile group membership."
+    },
+    {
+      "title": "Login throttling metrics omit rejected sign-in attempts",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Run the approved throttling test suite and compare rejection counts with audit events.",
+      "expectedBehavior": "Each rejected sign-in is included in the monitoring totals.",
+      "actualBehavior": "Rate-limit events appear in audit but not in the operational counter.",
+      "description": "Rate-limit events appear in audit but not in the operational counter. The security operations dashboard understates rejected traffic during monitoring exercises."
+    },
+    {
+      "title": "Clock offset triggers premature service session expiry",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Run the session expiry fixture with the documented supported clock offset.",
+      "expectedBehavior": "Validation honors the configured clock tolerance.",
+      "actualBehavior": "Service calls lose their session before the displayed expiry time.",
+      "description": "Service calls lose their session before the displayed expiry time. The displayed expiry and server decision disagree under the service’s supported clock tolerance."
+    },
+    {
+      "title": "Session list duplicates mobile devices after renaming",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Rename a registered phone and refresh the session list.",
+      "expectedBehavior": "The existing device entry shows its new label.",
+      "actualBehavior": "Both the old and new labels appear as separate devices.",
+      "description": "Both the old and new labels appear as separate devices. Administrators cannot reliably distinguish a renamed device from a newly registered one."
+    },
+    {
+      "title": "Audit date filters omit the final day",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Export a two-day audit window with events late on day two.",
+      "expectedBehavior": "The export includes events through the end of the chosen day.",
+      "actualBehavior": "Only events up to midnight at the start of day two are returned.",
+      "description": "Only events up to midnight at the start of day two are returned. Compliance reviewers receive an incomplete time slice for an apparently inclusive export window."
+    },
+    {
+      "title": "Identity lookup stalls for long directory prefixes",
+      "category": "Performance",
+      "priority": "Medium",
+      "stepsToReproduce": "Search a large test directory using a common surname prefix.",
+      "expectedBehavior": "The directory returns a bounded indexed result page.",
+      "actualBehavior": "The search scans the full directory before returning matches.",
+      "description": "The search scans the full directory before returning matches. Support agents see the delay even on the first result page with a small result limit."
+    },
+    {
+      "title": "Consent revision is missing from exported audit events",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Accept an updated consent notice and export the acceptance event.",
+      "expectedBehavior": "The record identifies the notice revision accepted.",
+      "actualBehavior": "The export includes the time but leaves the revision empty.",
+      "description": "The export includes the time but leaves the revision empty. Auditors can establish that consent occurred but cannot match it to the wording in force."
+    },
+    {
+      "title": "Device approval banner survives successful verification",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Finish device verification in a second tab and return to the first.",
+      "expectedBehavior": "The session view reflects the completed verification.",
+      "actualBehavior": "The first tab still prompts for device approval.",
+      "description": "The first tab still prompts for device approval. Users repeat a completed verification because the approval page and session page disagree."
+    },
+    {
+      "title": "Service account search is sensitive to letter case",
+      "category": "Database",
+      "priority": "Medium",
+      "stepsToReproduce": "Search the directory for a known service identity using uppercase letters.",
+      "expectedBehavior": "The matching identity appears regardless of case.",
+      "actualBehavior": "Only an exact-case query returns the service identity.",
+      "description": "Only an exact-case query returns the service identity. The same identity is discoverable through exact lookup but absent in ordinary directory search."
+    },
+    {
+      "title": "Expired invitation opens a blank enrollment screen",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Open an expired staging invitation in a new browser session.",
+      "expectedBehavior": "The screen explains expiry and offers another invitation.",
+      "actualBehavior": "The enrollment view remains empty after the request finishes.",
+      "description": "The enrollment view remains empty after the request finishes. The enrollment request returns a terminal state without an actionable recovery path."
+    },
+    {
+      "title": "Audit retention duration is lost on policy copy",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Copy an existing policy with a custom audit retention period.",
+      "expectedBehavior": "The copied policy preserves that retention duration.",
+      "actualBehavior": "The new policy silently uses the default duration.",
+      "description": "The new policy silently uses the default duration. Cloned policies appear equivalent in the editor until their audit records age out differently."
+    },
+    {
+      "title": "Session age tooltip uses an ambiguous timezone",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Compare a session’s last-active tooltip with its audit event.",
+      "expectedBehavior": "The tooltip states the timezone next to the time.",
+      "actualBehavior": "The local time appears without its timezone.",
+      "description": "The local time appears without its timezone. Reviewers comparing sessions across regions infer different ages from the same tooltip."
+    },
+    {
+      "title": "Device list actions wrap over the browser label",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "View a long browser label in the narrow device-management panel.",
+      "expectedBehavior": "Actions remain separate from the device text.",
+      "actualBehavior": "The revoke action overlaps the browser label.",
+      "description": "The revoke action overlaps the browser label. The problem is most visible in the side panel used during device reviews."
+    },
+    {
+      "title": "Recovery confirmation heading loses keyboard focus",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Complete the recovery flow using only the keyboard.",
+      "expectedBehavior": "Focus moves to the confirmation heading.",
+      "actualBehavior": "Focus remains on a submit control removed from the page.",
+      "description": "Focus remains on a submit control removed from the page. Keyboard users receive no clear indication that recovery has reached its final step."
+    },
+    {
+      "title": "Policy editor line numbers drift after text zoom",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Zoom the policy editor to 150 percent and inspect multiline rules.",
+      "expectedBehavior": "Line numbers stay aligned with the associated rules.",
+      "actualBehavior": "The gutter gradually drifts beneath the matching lines.",
+      "description": "The gutter gradually drifts beneath the matching lines. Reviewers referencing a numbered rule can associate a comment with the wrong policy line."
+    }
+  ]
+}

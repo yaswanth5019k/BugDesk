@@ -1,0 +1,264 @@
+{
+  "name": "Nexus Commerce",
+  "description": "Commerce storefront and order services for catalog discovery, cart pricing, inventory reservations, checkout and fulfillment.",
+  "statuses": [
+    3,
+    3,
+    1,
+    21
+  ],
+  "issues": [
+    {
+      "title": "Checkout retry creates a second paid order",
+      "category": "Backend",
+      "priority": "Critical",
+      "stepsToReproduce": "Submit a paid cart, interrupt the confirmation response, then resume checkout.",
+      "expectedBehavior": "The original order confirmation is returned.",
+      "actualBehavior": "Two fulfillment orders share the same payment reference.",
+      "description": "Two fulfillment orders share the same payment reference. Fulfillment staff cannot tell which order to pack from the processor reference alone."
+    },
+    {
+      "title": "Inventory reservation expires during payment capture",
+      "category": "Backend",
+      "priority": "Critical",
+      "stepsToReproduce": "Start checkout for the final unit and complete payment as the reservation expires.",
+      "expectedBehavior": "Captured funds correspond to a reserved unit or an automatic reversal.",
+      "actualBehavior": "The buyer is charged while fulfillment reports no available stock.",
+      "description": "The buyer is charged while fulfillment reports no available stock. Support has to reconcile a successful charge with a failed stock allocation before contacting the buyer."
+    },
+    {
+      "title": "Cart merge drops saved items after sign-in",
+      "category": "Database",
+      "priority": "Critical",
+      "stepsToReproduce": "Add items as a guest, sign into an account with an existing cart, then reload.",
+      "expectedBehavior": "Both sets of items remain available with their original quantities.",
+      "actualBehavior": "Only the guest lines survive the merge.",
+      "description": "Only the guest lines survive the merge. Shoppers returning to a saved cart cannot reconstruct their previous selections from order history."
+    },
+    {
+      "title": "Refund for a discounted bundle exceeds amount paid",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Apply a bundle discount, fulfill the order, then return one component.",
+      "expectedBehavior": "The refund uses the component’s apportioned net price.",
+      "actualBehavior": "The refund preview uses its undiscounted retail price.",
+      "description": "The refund preview uses its undiscounted retail price. Finance cannot reconcile the return credit with the amount collected for the bundle."
+    },
+    {
+      "title": "Address correction changes tax after payment authorization",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Authorize an order, correct its postal code in fulfillment, then compare totals.",
+      "expectedBehavior": "A payable adjustment requires a new authorization decision.",
+      "actualBehavior": "The order total changes while the authorized amount stays fixed.",
+      "description": "The order total changes while the authorized amount stays fixed. The invoice and processor authorization disagree when a postal correction crosses a tax boundary."
+    },
+    {
+      "title": "Gift balance is consumed on a declined card payment",
+      "category": "Database",
+      "priority": "High",
+      "stepsToReproduce": "Split payment between a gift balance and a card that returns a decline.",
+      "expectedBehavior": "The gift balance is restored when checkout fails.",
+      "actualBehavior": "The failed attempt leaves a debit on the gift ledger.",
+      "description": "The failed attempt leaves a debit on the gift ledger. A customer making a second attempt sees less gift credit despite having no completed order."
+    },
+    {
+      "title": "Search excludes stocked variants after size filtering",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Find a multi-size product, select an available size, then inspect the results.",
+      "expectedBehavior": "Products with at least one matching stocked variant remain listed.",
+      "actualBehavior": "The parent product disappears when its first variant is unavailable.",
+      "description": "The parent product disappears when its first variant is unavailable. The catalog underreports stock for products whose variants have different availability."
+    },
+    {
+      "title": "Shipping quote remains valid after a bulky item is added",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Quote delivery for a small cart, add a bulky item, then continue checkout.",
+      "expectedBehavior": "Shipping is recalculated for the new parcel dimensions.",
+      "actualBehavior": "Checkout accepts the earlier small-parcel quote.",
+      "description": "Checkout accepts the earlier small-parcel quote. The mismatch is first visible to the warehouse when a parcel needs a different shipping service."
+    },
+    {
+      "title": "Order export omits the last page of shipments",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Export a fulfillment batch containing one more shipment than the page limit.",
+      "expectedBehavior": "Every shipment in the batch appears exactly once.",
+      "actualBehavior": "The final shipment is missing from the CSV.",
+      "description": "The final shipment is missing from the CSV. The warehouse closeout count differs from the delivery export by the size of the final page."
+    },
+    {
+      "title": "Catalog image decoding stalls category navigation",
+      "category": "Performance",
+      "priority": "High",
+      "stepsToReproduce": "Open a photo-heavy category on a midrange phone and switch categories while images load.",
+      "expectedBehavior": "The next category responds immediately and offscreen images load later.",
+      "actualBehavior": "Image decoding blocks the category switch for several seconds.",
+      "description": "Image decoding blocks the category switch for several seconds. Navigation latency follows the number of visible thumbnails even after the catalog response has arrived."
+    },
+    {
+      "title": "Checkout button stays disabled after quantity update",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Change a cart quantity and wait for recalculated totals.",
+      "expectedBehavior": "Checkout becomes available once pricing finishes.",
+      "actualBehavior": "The pricing spinner clears but the button remains disabled.",
+      "description": "The pricing spinner clears but the button remains disabled. The revised total is correct; reopening the cart is the only way to proceed with the purchase."
+    },
+    {
+      "title": "Promotion end time uses the shopper’s local timezone",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Open a scheduled promotion from a timezone west of the merchant after its cutoff.",
+      "expectedBehavior": "The merchant’s configured cutoff governs eligibility.",
+      "actualBehavior": "The storefront still offers the expired promotion.",
+      "description": "The storefront still offers the expired promotion. Customers in different regions see different eligibility for the same merchant promotion."
+    },
+    {
+      "title": "Back navigation resets the product results page",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Open a product from page four and use the browser Back action.",
+      "expectedBehavior": "The search returns to page four at the selected product.",
+      "actualBehavior": "The first page is loaded with the scroll position reset.",
+      "description": "The first page is loaded with the scroll position reset. The loss of position is especially disruptive when comparing similar products several pages into a search."
+    },
+    {
+      "title": "Pickup selector lists closed locations on holidays",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Choose pickup for a date marked as a store holiday.",
+      "expectedBehavior": "Only locations accepting orders on that date are selectable.",
+      "actualBehavior": "Closed locations still offer collection windows.",
+      "description": "Closed locations still offer collection windows. The pickup confirmation offers times that store staff cannot fulfill."
+    },
+    {
+      "title": "Cart badge counts distinct lines instead of units",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Add three units of a single item and compare the header with the cart.",
+      "expectedBehavior": "Both views show three units.",
+      "actualBehavior": "The header shows one while the cart shows three.",
+      "description": "The header shows one while the cart shows three. The discrepancy makes it difficult to confirm quantities before opening the cart."
+    },
+    {
+      "title": "Product gallery retains the previous variant image",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Switch directly between two color variants in quick view.",
+      "expectedBehavior": "The gallery opens on the selected variant’s lead image.",
+      "actualBehavior": "The hero image still shows the earlier color.",
+      "description": "The hero image still shows the earlier color. The selected color in the order controls is correct, making the mismatch easy to overlook."
+    },
+    {
+      "title": "Order history sort skips orders with equal timestamps",
+      "category": "Database",
+      "priority": "Medium",
+      "stepsToReproduce": "Page through orders imported in the same second, using newest-first sort.",
+      "expectedBehavior": "Timestamp ties are broken by order ID.",
+      "actualBehavior": "Some orders repeat and others never appear.",
+      "description": "Some orders repeat and others never appear. A fulfillment coordinator cannot use successive pages to audit the full imported batch."
+    },
+    {
+      "title": "Currency switch leaves installment estimate stale",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Switch the product page currency after opening installment details.",
+      "expectedBehavior": "The estimate and price use the same currency.",
+      "actualBehavior": "The installment widget retains the original currency amount.",
+      "description": "The installment widget retains the original currency amount. The price and financing disclosure no longer describe the same purchase."
+    },
+    {
+      "title": "Wishlist reminder links to a retired variant",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Save a variant, retire it, and follow its restock reminder.",
+      "expectedBehavior": "The reminder opens the available parent product or explains retirement.",
+      "actualBehavior": "The link ends on an unavailable variant with no alternative.",
+      "description": "The link ends on an unavailable variant with no alternative. The product is still sold in other variants, so the reminder should preserve a route to the listing."
+    },
+    {
+      "title": "Product suggestions repeat identical catalog requests",
+      "category": "Performance",
+      "priority": "Medium",
+      "stepsToReproduce": "Type a product name, erase its last character and type it again.",
+      "expectedBehavior": "Recent suggestions reuse the current query result.",
+      "actualBehavior": "Each key change starts redundant requests for the same query.",
+      "description": "Each key change starts redundant requests for the same query. The extra calls are visible when editing an already completed query, even without new product data."
+    },
+    {
+      "title": "Delivery instructions vanish from packing slips",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Add delivery notes to an order and print its warehouse packing slip.",
+      "expectedBehavior": "The slip includes the delivery instructions alongside the address.",
+      "actualBehavior": "The warehouse copy leaves that field blank.",
+      "description": "The warehouse copy leaves that field blank. Drivers receive the address but miss customer instructions entered before payment."
+    },
+    {
+      "title": "Quantity field rejects valid case-pack increments",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Open a wholesale item sold in sixes and enter twelve units.",
+      "expectedBehavior": "The quantity passes case-pack validation.",
+      "actualBehavior": "The field resets to six after focus leaves it.",
+      "description": "The field resets to six after focus leaves it. The validation prevents a wholesale buyer from ordering an ordinary multiple of the case size."
+    },
+    {
+      "title": "Price baseline shifts on sale cards",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Compare discounted and full-price cards in the same catalog row.",
+      "expectedBehavior": "Current prices share a consistent baseline.",
+      "actualBehavior": "The strike-through price pushes the sale price downward.",
+      "description": "The strike-through price pushes the sale price downward. A mixed-price collection looks uneven when shoppers scan across a row."
+    },
+    {
+      "title": "Filter chips wrap beneath the mobile clear button",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Apply five catalog filters on a narrow phone.",
+      "expectedBehavior": "All chips and the clear action remain readable.",
+      "actualBehavior": "The wrapped final chip sits behind Clear filters.",
+      "description": "The wrapped final chip sits behind Clear filters. The active filter list becomes difficult to inspect without removing filters first."
+    },
+    {
+      "title": "Receipt print layout clips long product names",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Print a receipt with a long product name on narrow paper.",
+      "expectedBehavior": "Item names wrap before the amount column.",
+      "actualBehavior": "The item text runs into its line total.",
+      "description": "The item text runs into its line total. The amount column is the first point where the printed receipt loses readability."
+    },
+    {
+      "title": "Empty wishlist lacks a route back to browsing",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Remove the last saved product from the wishlist.",
+      "expectedBehavior": "The empty view offers a browse-products action.",
+      "actualBehavior": "The user reaches a blank list with no next action.",
+      "description": "The user reaches a blank list with no next action. A shopper has to use the global menu to find products after clearing the list."
+    },
+    {
+      "title": "Stock alert success message uses the wrong variant label",
+      "category": "Frontend",
+      "priority": "Low",
+      "stepsToReproduce": "Subscribe to a restock alert from the blue variant after viewing red.",
+      "expectedBehavior": "The confirmation names the selected blue variant.",
+      "actualBehavior": "The confirmation uses the first variant label.",
+      "description": "The confirmation uses the first variant label. The stored subscription references the correct variant; the misleading text is confined to confirmation."
+    },
+    {
+      "title": "Breadcrumb spacing collapses on collection pages",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Open a product nested under two collection levels.",
+      "expectedBehavior": "Separators have equal spacing on both sides.",
+      "actualBehavior": "The second separator touches its collection label.",
+      "description": "The second separator touches its collection label. The hierarchy becomes harder to read precisely where collection names are longest."
+    }
+  ]
+}

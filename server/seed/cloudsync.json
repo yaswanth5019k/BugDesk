@@ -1,0 +1,174 @@
+{
+  "name": "CloudSync",
+  "description": "File storage and synchronization service for resumable transfers, shared folders and version recovery.",
+  "statuses": [
+    6,
+    3,
+    2,
+    7
+  ],
+  "issues": [
+    {
+      "title": "Conflicting offline edits discard the newer file revision",
+      "category": "Database",
+      "priority": "Critical",
+      "stepsToReproduce": "Edit a file on two disconnected clients and reconnect them in sequence.",
+      "expectedBehavior": "Both changes survive as versioned or conflicting revisions.",
+      "actualBehavior": "The later client silently replaces the earlier revision without a recovery copy.",
+      "description": "The later client silently replaces the earlier revision without a recovery copy. Neither version history nor the offline client offers a path back to the overwritten edits."
+    },
+    {
+      "title": "Retention cleanup removes the last recoverable file version",
+      "category": "Backend",
+      "priority": "Critical",
+      "stepsToReproduce": "Run retention cleanup on a deleted file still inside its recovery window.",
+      "expectedBehavior": "At least one restorable version remains until the window closes.",
+      "actualBehavior": "The recovery view lists the file but has no version to restore.",
+      "description": "The recovery view lists the file but has no version to restore. The recycle-bin entry promises recovery, but its referenced content has already been reclaimed."
+    },
+    {
+      "title": "Interrupted upload publishes an incomplete file revision",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Pause the transfer before the final segment and inspect version history.",
+      "expectedBehavior": "A revision becomes visible only after its full content is verified.",
+      "actualBehavior": "The history contains a revision smaller than the source file.",
+      "description": "The history contains a revision smaller than the source file. Other clients can see the revision before the uploader has completed integrity verification."
+    },
+    {
+      "title": "Expired sharing links remain in the active share inventory",
+      "category": "Database",
+      "priority": "High",
+      "stepsToReproduce": "Let a timed share expire and refresh the administrative sharing inventory.",
+      "expectedBehavior": "The inventory marks the link expired and excludes it from active totals.",
+      "actualBehavior": "The expired link continues to count as an active share.",
+      "description": "The expired link continues to count as an active share. Storage administrators cannot reconcile the active inventory with the configured expiration dates."
+    },
+    {
+      "title": "Folder move leaves descendants under the old parent path",
+      "category": "Database",
+      "priority": "High",
+      "stepsToReproduce": "Move a folder containing nested folders and open a deep descendant.",
+      "expectedBehavior": "All descendant paths resolve under the new parent.",
+      "actualBehavior": "Nested links still resolve against the old tree.",
+      "description": "Nested links still resolve against the old tree. The move appears successful at the top level while bookmarked descendant paths stop working."
+    },
+    {
+      "title": "Restored files inherit the wrong workspace quota",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Restore a file after moving its containing folder to another workspace.",
+      "expectedBehavior": "Restored bytes count against the current workspace quota.",
+      "actualBehavior": "The usage ledger charges the original workspace.",
+      "description": "The usage ledger charges the original workspace. Usage totals diverge between workspaces even though the restored file has only one current owner."
+    },
+    {
+      "title": "Large transfers starve metadata requests",
+      "category": "Performance",
+      "priority": "High",
+      "stepsToReproduce": "Upload a large file while refreshing a separate folder listing.",
+      "expectedBehavior": "Metadata requests complete independently of the transfer.",
+      "actualBehavior": "Folder listings wait for the upload worker to finish.",
+      "description": "Folder listings wait for the upload worker to finish. Transfer throughput appears normal while simple browsing becomes unusable on another client."
+    },
+    {
+      "title": "Sync progress stalls after the last chunk is sent",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Upload a multipart file and watch the transfer panel through final verification.",
+      "expectedBehavior": "The panel moves from upload to verification and then completion.",
+      "actualBehavior": "The progress bar remains at ninety percent after the file appears.",
+      "description": "The progress bar remains at ninety percent after the file appears. Users retry a completed transfer because the progress panel never reports its terminal state."
+    },
+    {
+      "title": "Share expiration date shifts after editing a link",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Edit the description of a link whose expiry was set in another timezone.",
+      "expectedBehavior": "Saving the description preserves the original expiry instant.",
+      "actualBehavior": "The expiry moves to midnight in the editor’s timezone.",
+      "description": "The expiry moves to midnight in the editor’s timezone. A content-only edit unexpectedly changes the time at which access is scheduled to end."
+    },
+    {
+      "title": "Unsupported formats enter the preview queue",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Upload a supported storage file type without a preview renderer.",
+      "expectedBehavior": "Storage succeeds and preview is marked unavailable.",
+      "actualBehavior": "The preview worker repeatedly retries a format it cannot render.",
+      "description": "The preview worker repeatedly retries a format it cannot render. Preview retries consume worker capacity for files whose storage operation already succeeded."
+    },
+    {
+      "title": "Version comparison loads the full file twice",
+      "category": "Performance",
+      "priority": "Medium",
+      "stepsToReproduce": "Compare metadata for two revisions of a large media file.",
+      "expectedBehavior": "The comparison fetches revision metadata first.",
+      "actualBehavior": "Two full downloads start before any difference is requested.",
+      "description": "Two full downloads start before any difference is requested. Checking two revisions incurs the bandwidth cost of retrieving both media assets."
+    },
+    {
+      "title": "Folder search skips filenames with composed accents",
+      "category": "Database",
+      "priority": "Medium",
+      "stepsToReproduce": "Search for an accented filename from a keyboard using decomposed characters.",
+      "expectedBehavior": "Equivalent Unicode forms find the same file.",
+      "actualBehavior": "The exact visual filename returns no result.",
+      "description": "The exact visual filename returns no result. Users can browse to the file but cannot retrieve it by typing its displayed name."
+    },
+    {
+      "title": "Sync conflict dialog omits the remote modification time",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Open a conflict between a local draft and a changed remote revision.",
+      "expectedBehavior": "Both modification times are available before choosing a version.",
+      "actualBehavior": "Only the local edit time is shown.",
+      "description": "Only the local edit time is shown. The conflict dialog lacks the information needed to decide which version to keep."
+    },
+    {
+      "title": "Transfer retry loses the selected destination folder",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Retry a failed transfer initiated inside a nested folder.",
+      "expectedBehavior": "The retry uses the original destination folder.",
+      "actualBehavior": "The file is queued against the workspace root.",
+      "description": "The file is queued against the workspace root. The retry completes successfully but collaborators looking in the intended folder cannot find the file."
+    },
+    {
+      "title": "Shared folder icons lose contrast in compact view",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Switch to compact density and inspect shared-folder badges.",
+      "expectedBehavior": "The share indicator remains distinguishable beside the folder icon.",
+      "actualBehavior": "The badge blends into its background.",
+      "description": "The badge blends into its background. Ownership and sharing state are difficult to distinguish when scanning the compact folder list."
+    },
+    {
+      "title": "File rename dialog selects the extension by default",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Start renaming an existing document from its context menu.",
+      "expectedBehavior": "Only the filename stem is selected.",
+      "actualBehavior": "Typing a replacement name also removes the extension.",
+      "description": "Typing a replacement name also removes the extension. Renamed documents can lose the suffix that desktop applications use to open them."
+    },
+    {
+      "title": "Storage totals mix decimal and binary unit labels",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Compare folder usage with the workspace storage summary.",
+      "expectedBehavior": "Both views label their unit convention accurately.",
+      "actualBehavior": "A binary quantity is displayed with a decimal unit label.",
+      "description": "A binary quantity is displayed with a decimal unit label. Users comparing quota totals see discrepancies even when the underlying byte counts agree."
+    },
+    {
+      "title": "Version history timestamps collide with the restore action",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Open a long localized timestamp in the narrow history drawer.",
+      "expectedBehavior": "The restore action stays on a distinct line.",
+      "actualBehavior": "Timestamp text extends underneath the restore button.",
+      "description": "Timestamp text extends underneath the restore button. The version expected to be restored is hard to distinguish from its adjacent action."
+    }
+  ]
+}

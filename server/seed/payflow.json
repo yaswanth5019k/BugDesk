@@ -1,0 +1,228 @@
+{
+  "name": "PayFlow",
+  "description": "Payment operations platform for capture, ledger reconciliation, refunds, settlement and merchant transaction history.",
+  "statuses": [
+    4,
+    2,
+    1,
+    17
+  ],
+  "issues": [
+    {
+      "title": "Repeated capture notification posts a second ledger credit",
+      "category": "Backend",
+      "priority": "Critical",
+      "stepsToReproduce": "Replay a capture acknowledgement in the reconciliation fixture and inspect the ledger.",
+      "expectedBehavior": "The processor reference maps to one settled credit.",
+      "actualBehavior": "The ledger contains two credits for the same capture.",
+      "description": "The ledger contains two credits for the same capture. The merchant balance increases beyond the settlement amount reported by the processor."
+    },
+    {
+      "title": "Partial refund retry debits the merchant twice",
+      "category": "Database",
+      "priority": "Critical",
+      "stepsToReproduce": "Retry a pending partial refund after a gateway response timeout.",
+      "expectedBehavior": "The retry resolves the pending debit once.",
+      "actualBehavior": "Two merchant debits share one refund reference.",
+      "description": "Two merchant debits share one refund reference. The gateway shows one refund, leaving the merchant with an unexplained duplicate ledger movement."
+    },
+    {
+      "title": "Settlement rollback leaves paid balance available for payout",
+      "category": "Database",
+      "priority": "Critical",
+      "stepsToReproduce": "Run a settlement batch with a rejected final ledger write.",
+      "expectedBehavior": "The payout balance and settlement state roll back together.",
+      "actualBehavior": "The payable balance increases even though settlement failed.",
+      "description": "The payable balance increases even though settlement failed. The payout screen advertises funds that the settlement journal never committed."
+    },
+    {
+      "title": "Refund ceiling excludes earlier partial returns",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Request a second partial refund after one refund has settled.",
+      "expectedBehavior": "The remaining refundable amount deducts all settled returns.",
+      "actualBehavior": "The request is accepted against the original captured amount.",
+      "description": "The request is accepted against the original captured amount. The merchant can approve a return larger than the portion still owed to the buyer."
+    },
+    {
+      "title": "Dispute release posts funds to the wrong currency ledger",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Close a dispute for a merchant with separate settlement currencies.",
+      "expectedBehavior": "Released funds return to the original transaction currency ledger.",
+      "actualBehavior": "The merchant’s default currency ledger receives the entry.",
+      "description": "The merchant’s default currency ledger receives the entry. The dispute itself closes successfully, but the merchant’s currency balances no longer reconcile."
+    },
+    {
+      "title": "Reconciliation ignores reversals received after cutoff",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Import a reversal in the first batch after the daily cutoff.",
+      "expectedBehavior": "The reversal reconciles against its original capture.",
+      "actualBehavior": "The next reconciliation reports an unexplained balance difference.",
+      "description": "The next reconciliation reports an unexplained balance difference. Daily close remains out of balance until an operator manually traces the reversal."
+    },
+    {
+      "title": "Pending transfers are included in available payout totals",
+      "category": "Database",
+      "priority": "High",
+      "stepsToReproduce": "Open the payout summary while a bank transfer remains pending.",
+      "expectedBehavior": "Only cleared transfers increase the available payout total.",
+      "actualBehavior": "Pending funds are included before bank confirmation.",
+      "description": "Pending funds are included before bank confirmation. The displayed balance promises funds earlier than the bank’s clearing schedule allows."
+    },
+    {
+      "title": "Payment retry loses the original merchant reference",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Retry a declined authorization from merchant payment history.",
+      "expectedBehavior": "Both attempts stay linked to the original merchant order.",
+      "actualBehavior": "The retry creates an unrelated merchant reference.",
+      "description": "The retry creates an unrelated merchant reference. Support cannot trace the second authorization from the order shown in the merchant system."
+    },
+    {
+      "title": "Settlement file truncates three-decimal currency amounts",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Export a settlement containing a currency with three fractional digits.",
+      "expectedBehavior": "The exported amount preserves the currency’s minor-unit precision.",
+      "actualBehavior": "The last fractional digit is discarded.",
+      "description": "The last fractional digit is discarded. The destination bank file and source ledger disagree by a currency minor unit."
+    },
+    {
+      "title": "Webhook queue retries completed refunds indefinitely",
+      "category": "Backend",
+      "priority": "High",
+      "stepsToReproduce": "Process a refund acknowledgement followed by a delayed delivery receipt.",
+      "expectedBehavior": "The receipt closes the delivery record.",
+      "actualBehavior": "The completed refund remains scheduled for delivery retries.",
+      "description": "The completed refund remains scheduled for delivery retries. The delivery worker generates avoidable traffic for a refund already acknowledged by the merchant."
+    },
+    {
+      "title": "Concurrent payout reservations exceed the available balance",
+      "category": "Database",
+      "priority": "High",
+      "stepsToReproduce": "Run two staging payout reservations against one merchant balance.",
+      "expectedBehavior": "Committed reservations remain within cleared funds.",
+      "actualBehavior": "Both reservations succeed using the same starting balance.",
+      "description": "Both reservations succeed using the same starting balance. A payout batch can reserve more cleared funds than treasury has available."
+    },
+    {
+      "title": "Transaction history slows down on merchant date filters",
+      "category": "Performance",
+      "priority": "Medium",
+      "stepsToReproduce": "Filter a high-volume merchant’s history to the previous quarter.",
+      "expectedBehavior": "The merchant and posting-date index bounds the query.",
+      "actualBehavior": "The query scans transactions belonging to unrelated merchants.",
+      "description": "The query scans transactions belonging to unrelated merchants. The history view slows as the platform grows even for merchants with few transactions."
+    },
+    {
+      "title": "Payment status badge lags behind capture confirmation",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Leave the details page open while a pending capture completes.",
+      "expectedBehavior": "The status changes when the confirmation is received.",
+      "actualBehavior": "The badge remains pending until a manual reload.",
+      "description": "The badge remains pending until a manual reload. Operations staff see a pending payment beside a successful processor confirmation."
+    },
+    {
+      "title": "Refund reason is absent from merchant statements",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Issue a categorized refund and download the next statement.",
+      "expectedBehavior": "The statement carries the submitted refund reason.",
+      "actualBehavior": "The refund line contains only the transaction reference.",
+      "description": "The refund line contains only the transaction reference. Merchant support cannot classify returns from the statement without opening each refund."
+    },
+    {
+      "title": "Payout date filter treats weekends as settlement days",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Preview payout timing for a capture submitted on Friday evening.",
+      "expectedBehavior": "The preview advances to the next applicable banking day.",
+      "actualBehavior": "The estimate shows a Sunday settlement.",
+      "description": "The estimate shows a Sunday settlement. The merchant-facing estimate promises funds before the receiving bank can process them."
+    },
+    {
+      "title": "Transaction search strips leading reference zeroes",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Paste a merchant reference that begins with zeroes into search.",
+      "expectedBehavior": "Search preserves the complete reference string.",
+      "actualBehavior": "The request omits the leading zeroes and finds no payment.",
+      "description": "The request omits the leading zeroes and finds no payment. Copying a reference from a receipt is less reliable than opening the underlying transaction directly."
+    },
+    {
+      "title": "Dispute evidence upload fails without a filename extension",
+      "category": "Backend",
+      "priority": "Medium",
+      "stepsToReproduce": "Attach a supported document with verified media type and no filename suffix.",
+      "expectedBehavior": "The upload accepts the verified document format.",
+      "actualBehavior": "Validation rejects the document solely because the suffix is missing.",
+      "description": "Validation rejects the document solely because the suffix is missing. A valid evidence document cannot be submitted before the dispute review cutoff."
+    },
+    {
+      "title": "Merchant report totals include hidden archived accounts",
+      "category": "Database",
+      "priority": "Medium",
+      "stepsToReproduce": "Exclude archived accounts from the merchant report and compare the footer.",
+      "expectedBehavior": "The footer sums only the visible account set.",
+      "actualBehavior": "The total still includes the archived accounts.",
+      "description": "The total still includes the archived accounts. Visible account rows cannot be reconciled to the report footer during month-end review."
+    },
+    {
+      "title": "Bank transfer timeline orders events by arrival time",
+      "category": "Frontend",
+      "priority": "Medium",
+      "stepsToReproduce": "Inspect a transfer after a delayed bank acceptance event arrives.",
+      "expectedBehavior": "Events appear in the order in which they occurred.",
+      "actualBehavior": "The timeline shows acceptance after final settlement.",
+      "description": "The timeline shows acceptance after final settlement. The timeline implies the bank settled a transfer before accepting it."
+    },
+    {
+      "title": "Refund preview repeats fee calculations on every keystroke",
+      "category": "Performance",
+      "priority": "Medium",
+      "stepsToReproduce": "Type a refund note with the fee preview open.",
+      "expectedBehavior": "Only amount or currency changes trigger a fee calculation.",
+      "actualBehavior": "Editing the note makes repeated identical fee requests.",
+      "description": "Editing the note makes repeated identical fee requests. Changing explanatory text causes extra fee-service load without changing the financial calculation."
+    },
+    {
+      "title": "Receipt download name omits the transaction reference",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Download two receipts for payments made on the same day.",
+      "expectedBehavior": "Each filename identifies its transaction.",
+      "actualBehavior": "Both receipts are downloaded with the same generic name.",
+      "description": "Both receipts are downloaded with the same generic name. A merchant archiving daily receipts has to rename each download to avoid confusion."
+    },
+    {
+      "title": "Payout table right-aligns amounts inconsistently",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Compare positive payouts and negative adjustments in a statement.",
+      "expectedBehavior": "All currency values align on the amount column.",
+      "actualBehavior": "Negative values begin at the left edge.",
+      "description": "Negative values begin at the left edge. Reviewers scanning adjustments cannot compare their magnitudes with nearby payout amounts."
+    },
+    {
+      "title": "Payment method filter loses its clear affordance",
+      "category": "UI/UX",
+      "priority": "Low",
+      "stepsToReproduce": "Apply a payment method on a narrow transaction history view.",
+      "expectedBehavior": "The selected filter remains individually removable.",
+      "actualBehavior": "Its clear control is hidden behind the filter text.",
+      "description": "Its clear control is hidden behind the filter text. Users must reset every filter to remove a single payment method on smaller screens."
+    },
+    {
+      "title": "Dispute notes counter reports words instead of characters",
+      "category": "Frontend",
+      "priority": "Low",
+      "stepsToReproduce": "Enter a short sentence in the dispute note editor.",
+      "expectedBehavior": "The counter reflects the character limit enforced on save.",
+      "actualBehavior": "The counter advances once per word while validation counts characters.",
+      "description": "The counter advances once per word while validation counts characters. A note can appear far below the limit and still be rejected when the dispute is saved."
+    }
+  ]
+}
